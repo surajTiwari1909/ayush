@@ -1,0 +1,221 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Bazar | Compare Top Global Universities</title>
+  <meta name="description"
+    content="Compare top global universities by QS ranking, fees, acceptance rate, and location. Find engineering, MBA, and medical universities worldwide.">
+  <meta name="keywords"
+    content="global universities, QS ranking, college comparison, engineering universities, MBA universities, medical universities, placements, fees">
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+  <header class="top-header">
+    <h1>🌎 College Bazar</h1>
+
+    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu" aria-expanded="false"
+      aria-controls="mobileMenu" type="button">
+      <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
+  </header>
+
+
+  <!-- Inquiry Form Modal -->
+  <div id="formModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content" tabindex="-1">
+      <h2>University Inquiry Form</h2>
+      <form id="inquiryForm">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" name="fullName" required>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label>University Interested In</label>
+          <input type="text" name="university">
+        </div>
+
+
+        <div class="form-group">
+          <label>Message</label>
+          <textarea name="message" rows="4"></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Submit</button>
+        <button type="button" class="modal-close">Close</button>
+      </form>
+    </div>
+  </div>
+
+  <section class="hero">
+    <!-- Navigation Links -->
+    <nav aria-label="Main navigation" id="mainNav" class="nav-closed">
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Universities</a></li>
+        <li><a href="#">Compare</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+
+
+
+
+    <h2>Find the Best University for You</h2>
+    <div class="search-box">
+      <input type="search" id="searchInput" placeholder="Search university..." aria-label="Search universities">
+    </div>
+    <!-- Trigger Button -->
+    <button id="openFormModal" class="compare-btn">Get Free Counselling</button>
+  </section>
+  <main class="container">
+    <section class="filters" role="search">
+      <div class="filter-group">
+        <label for="countryFilter">Country</label>
+        <select id="countryFilter"></select>
+      </div>
+      <div class="filter-group">
+        <label for="categoryFilter">Category</label>
+        <select id="categoryFilter">
+          <option value="All">All</option>
+          <option value="Engineering">Engineering</option>
+          <option value="MBA">Business</option>
+          <option value="Medical">Medical</option>
+          <option value="Multiple">Multiple</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="sortOption">Sort by</label>
+        <select id="sortOption">
+          <option value="rank">Rank</option>
+          <option value="fees">Fees</option>
+          <option value="acceptance">Acceptance Rate</option>
+        </select>
+      </div>
+    </section>
+    <div id="universityList" class="university-list"></div>
+    <div id="emptyState" class="empty hidden">No universities found. Try changing filters.</div>
+    <div class="compare-container">
+
+      <button id="compareBtn" class="compare-btn" disabled>Compare Selected (Max 3)</button>
+    </div>
+  </main>
+  <div id="compareModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="compareTitle"
+    aria-describedby="compareDesc">
+    <div class="modal-content" tabindex="-1">
+      <h2 id="compareTitle">University Comparison</h2>
+      <form id="signupForm" class="hidden">
+        <h3>Create Account</h3>
+
+        <div class="form-group">
+          <label for="signupName">Full Name</label>
+          <input type="text" id="signupName" required>
+        </div>
+
+        <div class="form-group">
+          <label for="signupEmail">Email</label>
+          <input type="email" id="signupEmail" required>
+        </div>
+
+        <div class="form-group">
+          <label for="signupPassword">Password</label>
+          <input type="password" id="signupPassword" required>
+        </div>
+
+        <button type="submit" class="submit-btn">Create Account</button>
+      </form>
+      <p id="compareDesc">Compare up to 3 selected universities.</p>
+      <div id="compareGrid" style="display:flex;gap:15px;flex-wrap:wrap;"></div>
+      <table class="table" id="compareTable">
+        <thead>
+          <tr>
+            <th>Feature</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <button type="button" id="googleLoginBtn" class="submit-btn">
+        Continue with Google
+      </button>
+      <button id="closeModalBtn" class="modal-close">Close</button>
+    </div>
+  </div>
+  <div id="loader" class="loader hidden">Loading...</div>
+
+
+
+  <footer class="footer">
+    <div class="footer-container">
+      <!-- About -->
+      <div class="footer-section">
+        <h3>College Bazar</h3>
+        <p>© 2026 College Bazar. All Rights Reserved.</p>
+        <p>Your trusted platform for college information, rankings, and admissions guidance.</p>
+      </div>
+      <!-- International Education Links -->
+      <div class="footer-section">
+        <h4>International Education</h4>
+        <ul>
+          <li><a href="https://www.topuniversities.com" target="_blank" rel="noopener">QS World University Rankings</a>
+          </li>
+          <li><a href="https://www.timeshighereducation.com" target="_blank" rel="noopener">Times Higher Education
+              (THE)</a></li>
+          <li><a href="https://www.unesco.org" target="_blank" rel="noopener">UNESCO</a></li>
+          <li><a href="https://www.oecd.org/education/" target="_blank" rel="noopener">OECD Education</a></li>
+          <li><a href="https://www.ed.gov" target="_blank" rel="noopener">U.S. Department of Education</a></li>
+        </ul>
+      </div>
+      <!-- Indian Official Education Links -->
+      <div class="footer-section">
+        <h4>Indian Official Education</h4>
+        <ul>
+          <li><a href="https://www.education.gov.in" target="_blank" rel="noopener">Ministry of Education (MoE)</a></li>
+          <li><a href="https://www.ugc.gov.in" target="_blank" rel="noopener">UGC – University Grants Commission</a>
+          </li>
+          <li><a href="https://www.aicte-india.org" target="_blank" rel="noopener">AICTE</a></li>
+          <li><a href="https://www.nta.ac.in" target="_blank" rel="noopener">National Testing Agency (NTA)</a></li>
+          <li><a href="https://www.nirfindia.org" target="_blank" rel="noopener">NIRF Rankings</a></li>
+          <li><a href="https://www.naac.gov.in" target="_blank" rel="noopener">NAAC</a></li>
+        </ul>
+      </div>
+      <!-- Social Media -->
+      <div class="footer-section">
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <a href="https://www.facebook.com" target="_blank" rel="noopener" class="social-icon">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="https://www.twitter.com" target="_blank" rel="noopener" class="social-icon">
+            <i class="fa-brands fa-twitter"></i>
+          </a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="social-icon">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <a href="https://www.instagram.com" target="_blank" rel="noopener" class="social-icon">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- Custom JS -->
+  <script src="script.js"></script>
+  <!-- Firebase SDK -->
+  <script type="module" src="firebase.js"></script>
+  <script type="module" src="script.js"></script>
+</body>
+
+</html>
